@@ -1,4 +1,4 @@
-package backend.cartorio;
+package com.cartorio;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
