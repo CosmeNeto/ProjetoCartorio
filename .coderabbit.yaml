@@ -1,0 +1,16 @@
+
+language: "pt-BR"
+
+reviews:
+  profile: "assertive"
+  high_level_summary: true
+  review_status: true
+  request_changes_workflow: false
+
+  auto_review:
+    enabled: true
+    auto_incremental_review: true
+    drafts: false
+
+chat:
+  auto_reply: true
