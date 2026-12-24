@@ -65,13 +65,19 @@ export function LoginPage() {
         </div>
 
         {/* Formulário */}
-        <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-5">
+        <form
+          onSubmit={handleSubmit(onSubmit, () => setMostrarFeedback(false))}
+          onChange={() => setMostrarFeedback(false)}
+          noValidate
+          className="space-y-5"
+        >
           {/* Domínio */}
           <Input
             label="Domínio"
             icon={<Landmark size={16} aria-hidden="true" />}
             placeholder="Informe o domínio"
             autoComplete="organization"
+            required
             error={errors.dominio?.message}
             {...register('dominio')}
           />
@@ -82,6 +88,7 @@ export function LoginPage() {
             icon={<UserRound size={16} aria-hidden="true" />}
             placeholder="Informe seu usuário"
             autoComplete="username"
+            required
             error={errors.usuario?.message}
             {...register('usuario')}
           />
@@ -91,6 +98,7 @@ export function LoginPage() {
             label="Senha"
             icon={<LockKeyhole size={16} aria-hidden="true" />}
             placeholder="Informe sua senha"
+            required
             error={errors.senha?.message}
             {...register('senha')}
           />
