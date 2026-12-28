@@ -7,12 +7,29 @@ type AuthLayoutProps = {
   children: ReactNode
 }
 
+function StateIdentification() {
+  return (
+    <div className="flex items-center gap-3 border-t border-white/20 pt-5 text-white">
+      <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/30 bg-white/10">
+        <Landmark size={20} />
+      </div>
+
+      <div>
+        <p className="text-sm font-bold">Estado da Paraíba</p>
+        <p className="text-sm text-white/70">
+          Registro civil e proteção à infância
+        </p>
+      </div>
+    </div>
+  )
+}
+
 export function AuthLayout({ children }: AuthLayoutProps) {
   return (
-    <main className="min-h-screen grid grid-cols-1 lg:grid-cols-2">
+    <main className="grid min-h-screen grid-cols-1 lg:h-dvh lg:min-h-0 lg:grid-cols-2">
       {/* Painel institucional */}
-      <section className="relative flex min-h-[650px] flex-col overflow-hidden border-t-4 border-brand bg-shell px-7 py-10 text-white sm:px-12 lg:min-h-screen lg:px-16">
-        {/* Marca */}
+      <section className="relative flex flex-col overflow-hidden border-t-4 border-brand bg-shell px-6 py-6 text-white sm:px-12 sm:py-8 lg:h-full lg:min-h-0 lg:px-16 lg:py-10">
+        {/* Identidade visual */}
         <div className="flex items-center gap-3">
           <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-brand">
             <svg
@@ -40,8 +57,16 @@ export function AuthLayout({ children }: AuthLayoutProps) {
           </div>
         </div>
 
-        {/* Texto institucional */}
-        <div className="mt-16">
+        {/* Identificação compacta: mobile */}
+        <div className="mt-5 lg:hidden">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/30 px-3 py-1.5 text-xs font-bold tracking-[.16em]">
+            <span className="h-1.5 w-1.5 rounded-full bg-signal" />
+            PLATAFORMA INSTITUCIONAL
+          </span>
+        </div>
+
+        {/* Conteúdo institucional: desktop */}
+        <div className="mt-16 hidden lg:block">
           <span className="inline-flex items-center gap-2 rounded-full border border-white/30 px-3 py-1.5 text-xs font-bold tracking-[.16em]">
             <span className="h-1.5 w-1.5 rounded-full bg-signal" />
             PLATAFORMA INSTITUCIONAL
@@ -49,9 +74,7 @@ export function AuthLayout({ children }: AuthLayoutProps) {
 
           <h1 className="mt-6 font-display text-[clamp(2.1rem,4.25vw,4.8rem)] leading-[1.065] font-extrabold tracking-[-.065em]">
             Todo nascimento.
-            <span className="block text-signal">
-              Um novo direito.
-            </span>
+            <span className="block text-signal">Um novo direito.</span>
           </h1>
 
           <p className="mt-5 max-w-md text-base leading-relaxed text-white/80">
@@ -60,39 +83,46 @@ export function AuthLayout({ children }: AuthLayoutProps) {
           </p>
         </div>
 
-        {/* Ilustração institucional */}
-        <div className="relative flex flex-1 items-center justify-center py-12">
+        {/* Ilustração: desktop */}
+        <div className="relative hidden min-h-0 flex-1 items-center justify-center py-4 lg:flex">
           <img
             src={artwork}
             alt="Ilustração institucional do NascerPB"
-            className="block w-full max-w-[570px] h-auto"
+            className="block h-full max-h-full w-full max-w-[570px] object-contain"
           />
         </div>
 
-        {/* Identificação institucional */}
-        <div className="flex items-center gap-3 border-t border-white/20 pt-5">
-          <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/30 bg-white/10">
-            <Landmark size={20} />
-          </div>
-
-          <div>
-            <p className="text-sm font-bold">Estado da Paraíba</p>
-            <p className="text-sm text-white/70">
-              Registro civil e proteção à infância
-            </p>
-          </div>
+        {/* Identificação institucional: desktop */}
+        <div className="mt-8 hidden lg:block">
+          <StateIdentification />
         </div>
       </section>
 
-      {/* Painel de conteúdo */}
-      <section className="flex min-h-screen flex-col bg-white px-6 py-10 sm:px-12 lg:px-16">
+      {/* Painel do formulário */}
+      <section className="flex min-h-screen flex-col bg-white px-6 py-8 sm:px-12 lg:h-full lg:min-h-0 lg:px-16 lg:py-10">
         <div className="flex flex-1 items-center justify-center">
-          <div className="w-full max-w-md">
-            {children}
+          <div className="w-full max-w-md">{children}</div>
+        </div>
+
+        {/* Identificação institucional: mobile */}
+        <div className="mx-auto mt-8 w-full max-w-md lg:hidden">
+          <div className="border-t border-line pt-5">
+            <div className="flex items-center gap-3 text-ink">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-control bg-shell text-white">
+                <Landmark size={20} />
+              </div>
+
+              <div>
+                <p className="text-sm font-bold">Estado da Paraíba</p>
+                <p className="text-sm text-muted">
+                  Registro civil e proteção à infância
+                </p>
+              </div>
+            </div>
           </div>
         </div>
 
-        <footer className="mx-auto flex w-full max-w-md flex-col gap-3 border-t border-line pt-5 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
+        <footer className="mx-auto mt-8 flex w-full max-w-md flex-row items-center justify-between gap-3 border-t border-line pt-5 text-xs text-muted">
           <span>© 2026 NascerPB</span>
 
           <span className="flex items-center gap-2">

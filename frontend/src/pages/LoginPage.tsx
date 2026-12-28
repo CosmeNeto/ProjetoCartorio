@@ -23,8 +23,12 @@ const loginSchema = z.object({
 
 type LoginFormValues = z.infer<typeof loginSchema>
 
-export function LoginPage() {
-  const [mostrarFeedback, setMostrarFeedback] = useState(false)
+type LoginPageProps = {
+  onLoginSuccess: () => void
+}
+
+export function LoginPage({ onLoginSuccess }: LoginPageProps) {
+  const [mostrarErroCredenciais, setMostrarErroCredenciais] = useState(false)
 
   const {
     register,
@@ -34,8 +38,20 @@ export function LoginPage() {
     resolver: zodResolver(loginSchema),
   })
 
-  function onSubmit() {
-    setMostrarFeedback(true)
+  // Função para simular a validação das credenciais de login
+  function onSubmit(dados: LoginFormValues) {
+    const credenciaisValidas =
+      dados.dominio === 'cartorio' &&
+      dados.usuario === 'teste' &&
+      dados.senha === 'teste123'
+
+    if (credenciaisValidas) {
+      setMostrarErroCredenciais(false)
+      onLoginSuccess()
+      return
+    }
+
+    setMostrarErroCredenciais(true)
   }
 
   return (
@@ -66,8 +82,8 @@ export function LoginPage() {
 
         {/* Formulário */}
         <form
-          onSubmit={handleSubmit(onSubmit, () => setMostrarFeedback(false))}
-          onChange={() => setMostrarFeedback(false)}
+          onSubmit={handleSubmit(onSubmit)}
+          onChange={() => setMostrarErroCredenciais(false)}
           noValidate
           className="space-y-5"
         >
@@ -103,11 +119,11 @@ export function LoginPage() {
             {...register('senha')}
           />
 
-          {/* Feedback de validação */}
-          {mostrarFeedback && (
-            <FeedbackMessage type="info">
-              Credenciais validadas localmente. A autenticação será integrada em
-              uma atividade futura.
+          {/* Erro de credenciais */}
+          {mostrarErroCredenciais && (
+            <FeedbackMessage type="error">
+              Domínio, usuário ou senha incorretos. Verifique seus dados e tente
+              novamente.
             </FeedbackMessage>
           )}
 
@@ -117,16 +133,6 @@ export function LoginPage() {
             <ArrowRight size={16} aria-hidden="true" />
           </Button>
         </form>
-
-        {/* Ambiente demonstrativo */}
-        <div className="rounded-lg border border-attention-line bg-attention-soft px-4 py-3">
-          <p className="text-xs leading-relaxed text-attention-ink">
-            <strong>Ambiente demonstrativo:</strong> esta interface possui caráter
-            meramente ilustrativo e será utilizada exclusivamente para testes
-            durante o desenvolvimento. Este aviso e os recursos demonstrativos
-            serão removidos posteriormente.
-          </p>
-        </div>
       </div>
     </AuthLayout>
   )
