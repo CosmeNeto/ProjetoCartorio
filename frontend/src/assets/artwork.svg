@@ -1,0 +1,83 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" viewBox="0 0 580 330" width="100%" height="100%">
+  <defs>
+    <linearGradient id="sheet" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#dedede"/>
+    </linearGradient>
+
+    <linearGradient id="fold" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#d4d4d4"/>
+      <stop offset="1" stop-color="#a3a3a3"/>
+    </linearGradient>
+
+    <linearGradient id="heart" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#bd151b"/>
+      <stop offset="1" stop-color="#990f14"/>
+    </linearGradient>
+
+    <radialGradient id="halo">
+      <stop stop-color="#bd151b" stop-opacity=".52"/>
+      <stop offset="1" stop-color="#bd151b" stop-opacity="0"/>
+    </radialGradient>
+
+    <filter id="artshadow" x="-60%" y="-60%" width="220%" height="230%">
+      <feDropShadow dx="0" dy="16" stdDeviation="17" flood-color="#000000" flood-opacity=".55"/>
+    </filter>
+  </defs>
+
+  <ellipse cx="300" cy="157" rx="241" ry="160" fill="url(#halo)"/>
+
+  <g fill="none" stroke="#ffffff" opacity=".25">
+    <ellipse cx="293" cy="165" rx="238" ry="100" transform="rotate(-12 293 165)"/>
+    <ellipse cx="293" cy="165" rx="213" ry="116" transform="rotate(16 293 165)" stroke-dasharray="3 7"/>
+    <ellipse cx="293" cy="165" rx="261" ry="123" transform="rotate(-12 293 165)" opacity=".5"/>
+    <path d="M42 247h491M83 68h418M290 13v303" opacity=".3"/>
+  </g>
+
+  <g fill="#ff5757">
+    <circle cx="90" cy="204" r="3"/>
+    <circle cx="496" cy="111" r="4"/>
+    <circle cx="424" cy="276" r="2.5"/>
+    <circle cx="183" cy="44" r="2"/>
+    <circle cx="495" cy="231" r="2"/>
+  </g>
+
+  <g stroke="#ffffff" stroke-width="1.5" opacity=".8">
+    <path d="M130 96v16m-8-8h16M462 43v18m-9-9h18M151 258v12m-6-6h12M531 172v12m-6-6h12"/>
+  </g>
+
+  <g transform="rotate(-11 291 158)" filter="url(#artshadow)">
+    <rect x="215" y="47" width="167" height="222" rx="19" fill="#242424" stroke="#ff5757" opacity=".9" transform="rotate(20 290 154)"/>
+
+    <path d="M224 41h105l42 43v161a16 16 0 0 1-16 16H224a16 16 0 0 1-16-16V57a16 16 0 0 1 16-16Z" fill="url(#sheet)"/>
+
+    <path d="M329 41v28a15 15 0 0 0 15 15h27Z" fill="url(#fold)"/>
+
+    <rect x="231" y="66" width="29" height="5" rx="2.5" fill="#bd151b"/>
+    <rect x="231" y="77" width="47" height="4" rx="2" fill="#a3a3a3"/>
+
+    <circle cx="289" cy="136" r="43" fill="#ffffff" stroke="#bfbfbf"/>
+
+    <path d="M289 161s-25-15-25-28c0-13 15-17 25-5 10-12 25-8 25 5 0 13-25 28-25 28Z" fill="url(#heart)"/>
+
+    <path d="M284 132v12m-6-6h12" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+
+    <rect x="233" y="194" width="101" height="5" rx="2.5" fill="#737373"/>
+    <rect x="233" y="209" width="77" height="4" rx="2" fill="#a3a3a3"/>
+    <rect x="233" y="222" width="89" height="4" rx="2" fill="#a3a3a3"/>
+  </g>
+
+  <g transform="rotate(11 393 218)" filter="url(#artshadow)">
+    <rect x="354" y="181" width="77" height="75" rx="19" fill="#bd151b" stroke="#ff5757"/>
+
+    <path d="M393 196l20 7v11c0 13-10 22-20 26-10-4-20-13-20-26v-11Z" fill="#ffffff"/>
+
+    <path d="m384 217 6 6 12-13" stroke="#bd151b" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <g transform="rotate(-10 147 173)">
+    <rect x="125" y="150" width="45" height="45" rx="12" fill="#242424" stroke="#ff5757"/>
+    <path d="M147.5 163v19m-9.5-9.5h19" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>
